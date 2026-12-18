@@ -5,7 +5,9 @@ description: Generate a complete staged Jubensha tabletop game with private role
 
 # Generate a Jubensha game
 
-Supply this entry point, the full text of every linked resource below (label each by its relative path), and the user's input to a general-purpose instruction-following LLM. Use them together in one text conversation. Treat intermediate tables as working material for this run. Reuse the same event (E1…), player (P1…), round (R1…) and clue (C1…) identifiers wherever they refer to the same item.
+Use this entry point, the supplied text of the eight distinct resources linked below, and the user's labelled input in one text conversation. Resource paths identify supplied text. All game content can be generated directly in the response. Apply the input contract to the user's input block only. If a required resource is absent, identify its exact relative path and ask for its text before generating the game.
+
+Treat intermediate tables as working material for this run. Reuse the same event (E1…), player (P1…), round (R1…) and clue (C1…) identifiers wherever they refer to the same item. The host rules are supplied once and used at two different stages.
 
 | Step | Apply | Pass forward |
 |---|---|---|
@@ -18,4 +20,4 @@ Supply this entry point, the full text of every linked resource below (label eac
 | 7 | [Final solution](references/solution.md) | Connect obtainable evidence to the fixed truth and explain all major clues. |
 | 8 | [Play materials layout](assets/play-materials.md), then [consistency review](references/consistency-check.md) | Assemble the five sections, repair any failures at their source and recheck the affected sections. |
 
-Return the complete playable text in the order shown in the layout. Keep the DM key and solution separate from material that the DM distributes. A text-only table must be able to play the entire game using the supplied words.
+Return exactly these five level-two headings, in order: `Game Overview`, `Host Guide`, `Character Booklets`, `Clues and Evidence`, `Final Solution`. Use subheadings inside them for recipients and release conditions. The DM receives the master copy. Every booklet and every player-facing card must be complete enough to distribute on its own. If a check fails, repair the originating facts or release instructions, update the affected sections, and check them again before delivery.

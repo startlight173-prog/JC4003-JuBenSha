@@ -2,7 +2,7 @@
 
 Receive the user's labelled lines and pass the validated themes, count, setting and tone to story design and all later stages.
 
-Use one labelled line per field. The labels below are literal, including their spelling. The default applies only to the optional field.
+Use one labelled line per supplied field, in any order. Match the labels below exactly, including capitalization and the colon. Read the remainder of each line as its value and ignore surrounding whitespace. Ignore empty lines between fields.
 
 | Label | Meaning | Accepted value | Required | If missing |
 |---|---|---|---|---|
@@ -11,4 +11,6 @@ Use one labelled line per field. The labels below are literal, including their s
 | Setting: | Where the game takes place; may include the period | Nonempty free text | Yes | Request the setting before generating. |
 | Tone: | Desired mood of play | Nonempty free text when supplied | No | Use a serious suspense tone. |
 
-If a required line is blank, treat it as missing. If a value is invalid or a label is repeated or unsupported, identify it and request a corrected input. The user supplies the chosen trio directly. No lookup is required.
+An omitted required field or a required value containing only whitespace is missing. An omitted `Tone:` gets the default; a supplied `Tone:` with an empty value needs correction. A repeated field (even with the same value), an unrecognized label, an unlabelled nonempty line, a malformed theme list or a player count outside the three listed values also needs correction. Collect all detected issues in one reply. Identify the affected labels or lines and the expected format, then wait for a corrected input before generating any game material.
+
+The three theme phrases come from the user's chosen set. Preserve the supplied wording and order. The group verifies its choice against the course list before running the Skill.
