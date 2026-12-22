@@ -6,7 +6,7 @@ These rules are used twice. First plan the playable rounds before evidence desig
 
 ### Inputs and boundary
 
-**Receive** the public opening, canonical events `E1...` and fixed truth, private Character Booklets and the DM-only character knowledge and objective key. Keep the assigned player IDs `P1...`, event references and facts unchanged.
+**Receive** the validated input and released story canon: `CORE-FACTS` (`F1...`), `PLAYER-ROSTER` (`P1...`), `EVENT-LEDGER` (`E0` and `E1...`), `INFERENCE-TARGETS` (`I1...`) and `PUBLIC-OVERVIEW`; also receive the private Character Booklets, theme participation mapping and DM-only character knowledge and objective key. Preserve every released `F/E/I/P` reference and fact.
 
 At this stage, allocate no clue IDs, no individual clue-card text and no card ownership. The evidence designer has not yet created the cards. Define only round IDs `R1...`, play purposes, information-release windows, player actions, decision points and the final decision deadline.
 
@@ -14,17 +14,20 @@ At this stage, allocate no clue IDs, no individual clue-card text and no card ow
 
 Choose as many rounds as the game needs. Do not use empty filler rounds. Each round must have a purpose, an opening state, a player action, a recorded outcome and an exit condition.
 
-| Round | Entry and purpose | DM setup or read-aloud prompt | Information window to be filled | Discussion, question or exchange | Decision or action to record | Exit condition | Next round or branch |
-|---|---|---|---|---|---|---|---|
+| Round | Entry and purpose | Target inference IDs (`I...`) | DM setup or read-aloud prompt | Information window to be filled | Discussion, question or exchange | Decision or action to record | Exit condition | Next round or branch |
+|---|---|---|---|---|---|---|---|---|
 
 For every round:
 
 1. State what the players already know on entry and what question or conflict they must work on.
-2. Write only setup text supported by already public facts. The later evidence pass will add the actual card text and release instructions.
-3. Name the planned information window by round and purpose. Do not give it a clue ID or claim that an existing card has been placed there.
-4. Give the players a discussion, exchange, accusation, defence, investigation or decision task that uses the knowledge boundaries in their character booklets.
-5. State exactly what the DM records. Record observable statements and actions, not guesses about a player's motives.
-6. State the condition for ending the round and how play proceeds. Use the same `R` ID in every reference.
+2. Link the round to the `I` inference or conflict it advances. A round may also serve an interpersonal or objective purpose in addition to an inference.
+3. Write only setup text supported by already public facts. The later evidence pass will add the actual card text and release instructions.
+4. Name the planned information window by round and purpose. Do not give it a clue ID or claim that an existing card has been placed there.
+5. Give the players a discussion, exchange, accusation, defence, investigation or decision task that uses the knowledge boundaries in their character booklets.
+6. State exactly what the DM records. Record observable statements and actions, not guesses about a player's motives.
+7. State the condition for ending the round and how play proceeds. Use the same `R` ID in every reference.
+
+Together the rounds must cover every inference listed in `INFERENCE-TARGETS` that is marked as required before the final accusation. Do not collapse two conflicting `I` targets into one vague investigation task when the players must be able to tell their conclusions apart.
 
 The early rounds should establish the opening problem and invite information exchange. Middle rounds should test accounts, reveal new perspectives and create choices between cooperation, concealment, accusation and protection. Reserve the last round for the final accusation, explanation or decision. The exact sequence may vary with the setting and tone, but every round must move the investigation or choices forward.
 
@@ -32,14 +35,16 @@ The early rounds should establish the opening problem and invite information exc
 
 Before handing this plan to evidence design, identify what players must be able to learn and when it must become obtainable. Use rounds and purposes only. Do not write clue IDs, card text or reliability judgments.
 
-| Release window | Observation or testimony needed | Event or inference it must support | Potential source, holder or recipient | Must be available before | Fallback window |
-|---|---|---|---|---|---|
+| Inference ID (`I...`) | Required conclusion or question | Planned release window | Observation channel from `EVENT-LEDGER` (`E0` or `E1...`) and core fact `F...` | Potential source, holder or recipient | Must be available before | Fallback window |
+|---|---|---|---|---|---|---|
 
 For every required inference:
 
-- Reserve at least one information window before the final decision.
-- State which event, witness, character knowledge or opening observation could plausibly support it.
+- Preserve its exact `I` ID and wording from `INFERENCE-TARGETS`.
+- Reserve at least one playable window before the final decision for each released observation channel that must reach the table.
+- State which `F/E` fact, witness, character knowledge or opening observation supplies the planned channel.
 - State which player or players should be able to obtain or challenge it, without assuming that a player will cooperate.
+- Carry at least two independent released observation channels for each essential `I` into the plan. If both cannot produce playable routes before the final decision, return the mismatch to story and evidence design instead of silently dropping one channel.
 - If the only route is a player's voluntary disclosure, reserve a fallback window no later than the original deadline. The evidence designer will later provide a corroborating card, challenge or timed release for that window.
 - Place the last opportunity to obtain essential information before the final accusation or decision, not after it.
 
@@ -76,7 +81,7 @@ All essential information must have an obtainable route before this record is ta
 
 Pass the completed round plan, information-window request table and role activity map to evidence design. Keep the first-pass plan as working material for this run. Evidence design must return:
 
-- the actual clue ID for each fulfilled information window;
+- the target `I` and actual clue ID for each fulfilled information window;
 - the recipient or holder and release condition;
 - the release trigger and fallback;
 - the reliability, corroboration or correction needed to make the information fair.
@@ -89,6 +94,8 @@ Do not hand off until all checks pass:
 
 - Round IDs start at `R1` and run without gaps.
 - Every round has a purpose, player task, recorded action and exit condition.
+- Every required `I` is referenced by the rounds and at least one functional information window.
+- Every essential `I` retains at least two independent released observation channels as playable routes before the final decision.
 - Every player has a meaningful interaction and decision opportunity.
 - Every objective has an opportunity to advance before the final decision.
 - Every required inference has at least one information window before the final decision.
@@ -101,44 +108,61 @@ Do not hand off until all checks pass:
 
 ### Receive and reconcile the evidence
 
-**Receive** the actual clue IDs, recipients, release conditions, fallbacks, DM clue key and any corroboration or correction paths from evidence design. Preserve the approved event `E`, player `P` and round `R` IDs. Keep the fixed truth and timeline unchanged.
+**Receive** the actual clue IDs, target `I` mappings, recipients, release conditions, fallbacks, DM clue key and any corroboration or correction paths from evidence design. Preserve the approved fact `F`, event `E0` and `E1...`, inference `I`, player `P` and round `R` IDs. Keep the fixed truth and timeline unchanged.
 
-Check every information window from Pass 1 against the evidence returned. If a required observation has no obtainable route before its deadline, or a fallback depends on an unavailable clue or period, revise the relevant window and affected rounds with evidence design before completing this pass. Do not invent a clue ID, invent a release action or solve the gap only in the final explanation.
+Check every `I` and information window from Pass 1 against the evidence returned. If a required observation has no obtainable route before its deadline, or a fallback depends on an unavailable clue or period, revise the relevant window and affected rounds with evidence design before completing this pass. Do not invent a clue ID, invent a release action or solve the gap only in the final explanation.
 
 ### Final Host Guide structure
 
 Write the following complete DM-only sections in this order:
 
 1. **Starting setup:** what the DM prepares, who receives which booklet, what can be distributed at the opening and how play begins.
-2. **Hidden background and fixed truth:** the complete explanation available only to the DM, including cause or responsibility, motive or conflict, mechanism, time, place and fixed past events.
-3. **Canonical chronology:** the ordered event record with the same `E` references used by story and character design.
+2. **Hidden background and fixed truth:** the complete explanation available only to the DM, preserving the released `CORE-FACTS` (`F...`) including cause or responsibility, motive or conflict, mechanism, time, place and fixed past events.
+3. **Canonical chronology:** the ordered `EVENT-LEDGER` (`E0` and `E1...`) with the same references used by story and character design.
 4. **Character knowledge and special rules:** what each `P` knows or cannot know, what their objectives and secrets mean for the DM, and every special procedure needed during play.
-5. **Round-by-round host script:** the complete playable procedure for every `R`.
-6. **Final accusation or decision:** how the DM collects and locks final answers or choices.
-7. **Truth reveal:** what the DM explains after final answers are locked, referring to the Final Solution for the evidence-based reconstruction.
-8. **Ending selection:** the observable rules that select the ending without changing the fixed past.
-9. **Objective adjudication:** how the DM decides each player's success after the ending is selected.
-10. **Outcome summary:** how the DM announces consequences, individual or shared success and an overall winner when appropriate.
+5. **Inference and evidence map:** every required `I`, its observation channels, mapped evidence or testimony and the round where the route becomes obtainable.
+6. **Round-by-round host script:** the complete playable procedure for every `R`.
+7. **Final accusation or decision:** how the DM collects and locks final answers or choices.
+8. **Truth reveal:** what the DM explains after final answers are locked, referring to the Final Solution for the evidence-based reconstruction.
+9. **Ending selection:** the observable rules that select the ending without changing the fixed past.
+10. **Objective adjudication:** how the DM decides each player's success after the ending is selected.
+11. **Outcome summary:** how the DM announces consequences, individual or shared success and an overall winner when appropriate.
 
 The DM-facing facts and instructions must remain separate from text read aloud to players. A player-facing read-aloud passage must not reveal DM-only truth, secret reliability notes, ending priorities or another character's private information.
+
+### Completed inference and evidence map
+
+Create one row per released observation channel so every required inference has at least two traceable routes:
+
+| Inference ID (`I...`) | Channel number | Source and core fact (`E0`/`E1...`, `F...`, `P...`) | Intended evidence or testimony | Planned round and release condition | Holder or recipient | Fallback and deadline | Obtainable before final decision? |
+|---|---|---|---|---|---|---|---|
+
+For every essential `I`:
+
+- Preserve the exact inference wording from `INFERENCE-TARGETS`; do not merge or silently change the conclusion the players must prove.
+- Include at least two independent released observation channels from story design. If one was not supplied, return it to story design before completing the Host Guide.
+- Trace each channel to a concrete player-facing clue `C...` or an available testimony route. DM-only knowledge is not a player-facing channel.
+- Name the round, holder or recipient and release or fallback condition. For voluntary testimony, identify who can provide it and whether a scheduled fallback is required.
+- Confirm the players can obtain both planned channels before the final accusation or decision. If the same clue is the only route for both channels, they are not independent and the map fails the check.
 
 ### Completed round script
 
 Use one row per approved round and bind the actual evidence to it:
 
-| Round | Entry state and purpose | Exact read-aloud text | Evidence ID, recipient, release trigger and fallback | Player discussion or choice | Observable action DM records | Exit condition | Next round or branch |
-|---|---|---|---|---|---|---|---|
+| Round | Entry state and purpose | Target inference IDs (`I...`) | Exact read-aloud text | Evidence ID, target `I`, recipient, release trigger and fallback | Player discussion or choice | Observable action DM records | Exit condition | Next round or branch |
+|---|---|---|---|---|---|---|---|---|
 
 For every round:
 
 1. Preserve the Pass 1 purpose and ordering unless a documented evidence mismatch requires a revision.
-2. Write read-aloud text that the DM can speak directly. Keep private instructions outside the quoted player-facing text.
-3. Bind every required evidence release to its actual clue ID or testimony. State the recipient or holder, the round, the trigger and the fallback exactly as defined in the evidence key.
-4. State whether the evidence is public or private and whether the DM must read, display or copy it. Do not add a player-facing clue without a corresponding entry in the clue key.
-5. Give the players a clear question, discussion task or action and state how they answer or decide.
-6. State what the DM records. Record exact claims, votes, disclosures, refusals, alliances, commitments and choices that the ending or objective rules refer to.
-7. State the observable exit condition and what happens next. Use the same `R` ID in every reference.
-8. Confirm that every essential route is obtainable before the final decision, including fallbacks for refusal, concealment or optional actions.
+2. Carry the relevant `I` IDs into the round so the DM can see which inference each piece of information tests or supports.
+3. Write read-aloud text that the DM can speak directly. Keep private instructions outside the quoted player-facing text.
+4. Bind every required evidence release to its actual clue ID, target `I` and released observation channel. State the recipient or holder, the round, the trigger and the fallback exactly as defined in the evidence key.
+5. State whether the evidence is public or private and whether the DM must read, display or copy it. Do not add a player-facing clue without a corresponding entry in the clue key.
+6. Give the players a clear question, discussion task or action and state how they answer or decide.
+7. State what the DM records. Record exact claims, votes, disclosures, refusals, alliances, commitments and choices that the ending or objective rules refer to.
+8. State the observable exit condition and what happens next. Use the same `R` ID in every reference.
+9. Confirm that every essential route is obtainable before the final decision, including fallbacks for refusal, concealment or optional actions.
 
 Do not add an ending trigger or objective test that relies on an unrecorded fact. If the DM needs a fact to decide an outcome, put an instruction to record it in the round where it can occur.
 
@@ -186,10 +210,10 @@ Priority must be explicit, such as a number or a named resolution order. Ties, s
 
 ### Objective adjudication template
 
-Evaluate personal objectives after selecting the ending, because the ending's consequences may determine whether an objective succeeded.
+Evaluate personal objectives after selecting the ending, because the ending's consequences may determine whether an objective succeeded. Explicitly mark whether achieving each objective counts as a winning success for the overall outcome. A private or sacrificed objective may be successful without making that player an overall winner only when the rules say so; do not exclude a successful player after seeing the results.
 
-| Player | Personal objective | Required observable condition | Recorded action, state or event | Failure or blocking condition | Individual or shared success rule | Result by ending |
-|---|---|---|---|---|---|---|
+| Player | Personal objective | Winning success? (`Yes/No` and meaning) | Required observable condition | Recorded action, state or event | Failure or blocking condition | Individual or shared success rule | Result by ending |
+|---|---|---|---|---|---|---|---|
 
 For every player:
 
@@ -197,6 +221,7 @@ For every player:
 - Define success through observable statements, actions or final states that the DM records. Do not infer success from feelings, private motives or an undeclared intention.
 - State what fails, blocks or invalidates the objective, including relevant choices by another player if applicable.
 - State whether success is individual or shared and, for shared success, exactly which players must satisfy the condition.
+- State whether achieving the objective counts as an overall one-player or shared winner, or as a non-winning personal success. Use one explicit rule for every player.
 - State every outcome in which the objective succeeds or fails if the ending changes its consequence. Do not replace the observable test with "good ending" or "bad ending."
 - Assess only the evidence and actions that occurred in this play-through.
 
@@ -204,10 +229,10 @@ After applying the table, calculate winners with a fixed rule:
 
 | Result type | Rule |
 |---|---|
-| One winner | Exactly one player satisfies a winning objective and no stated rule makes their success shared. |
-| Multiple winners | More than one player satisfies an individual objective, or a shared objective's required players all satisfy it. |
+| One winner | Exactly one player satisfies an objective marked as a winning success and no stated rule makes their success shared. |
+| Multiple winners | More than one player satisfies an individually winning objective, or a shared objective's required players all satisfy it. |
 | Different winners by ending | The success table produces different winners under different endings described above. |
-| No clear winner | No player satisfies a winning objective, or the ending's rules explicitly make the outcome unresolved. |
+| No clear winner | No player satisfies an objective marked as an overall winning success, or the ending's rules explicitly make the outcome unresolved. A satisfied non-winning personal objective may still be reported. |
 
 Do not award a win merely because a player participated or was involved. If there is no winner, say why using the declared objective conditions.
 
@@ -241,7 +266,10 @@ Do not hand off until all checks pass:
 
 - Every Pass 1 round is retained or revised for a recorded evidence reason.
 - The DM can run the complete game from the Host Guide without inventing a rule.
-- Every actual clue ID used here matches the evidence key, with the correct recipient, round, trigger and fallback.
+- Every actual clue ID used here matches the evidence key, target `I`, observation channel, recipient, round, trigger and fallback.
+- Every distributable clue and scheduled player-facing testimony route from the evidence key appears in a Host Guide release or fallback; no required card is left unissued.
+- Every `I` from `INFERENCE-TARGETS` is represented in the inference and evidence map without changing its conclusion.
+- Every essential `I` retains the released independent observation channels, and players can reach a fair conclusion before the final decision.
 - Every required clue or testimony is obtainable before the final decision.
 - Read-aloud text is directly usable and separated from DM-only information.
 - The final answer or choice process, response order and recording method are explicit.

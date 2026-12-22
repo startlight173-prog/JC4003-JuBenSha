@@ -2,7 +2,7 @@
 
 ## Inputs and invariants
 
-**Receive** the requested player count and tone, public roster, canonical events `E1...`, witness observations, opening public facts and core truth from story design. Keep the assigned player IDs `P1...`, names and public identities unchanged.
+**Receive** the validated player count, setting and tone, followed by the released story canon: `CORE-FACTS` (`F1...`), `THEME-MAP` (`T1...`), `PLAYER-ROSTER` (`P1...`), `EVENT-LEDGER` (`E0` for relevant prehistory and `E1...` for current events), `INFERENCE-TARGETS` (`I1...`) and `PUBLIC-OVERVIEW`. Keep the assigned player IDs, names, public identities, event references and facts unchanged.
 
 Generate exactly the requested number of players, either 4, 5 or 6. The DM is separate and does not count as a player. Treat each input as a new cast: do not remove a fixed character to produce a smaller game or add a filler character to produce a larger one.
 
@@ -18,7 +18,7 @@ Information must be distributed across the cast. Different players should hold d
 
 ## Knowledge boundaries
 
-Use only information that the character could have obtained before the opening according to the canonical timeline. For every role, separate:
+Use only information that the character could have obtained before the opening according to the `EVENT-LEDGER` time and access columns. For every fact assigned to a player, preserve the released "Knowable by P IDs and route" source rather than inventing a second source. For every role, separate:
 
 - what they directly witnessed and the event ID;
 - what another named person told them and why they trust or doubt it;
@@ -43,11 +43,22 @@ Changing the player count must change who knows what, who must approach whom and
 For each player:
 
 1. Connect the background and relationships to specific events and named players. Give the role a personal stake in the central incident or its consequences.
-2. Provide at least one piece of private information that is useful for testing an inference or challenging another account. Keep the information compatible with the witness observations in the canonical event table.
+2. Provide at least one piece of private information that is useful for testing an `I` inference or challenging another account. Keep the information compatible with the claimed fact `F`, canonical event `E0` or `E1...` and witness observation released by story design.
 3. Give the role a secret, conflict, unreliable account or difficult choice that can motivate cooperation, concealment, accusation or defence. Several characters should have a plausible reason to be suspected or questioned, but only the fixed core truth may govern what actually happened.
 4. Give the role an achievable personal objective and state the exact action, disclosure, protection, recovery or decision the DM can observe to judge success. Also identify at least one way the objective can fail or conflict with another player's objective.
 5. Name the first player the character should approach, what they want to ask or exchange, and what they may choose to reveal or withhold.
-6. Give the role at least one decision that could affect the evidence flow, another player's objective, an alliance or the eventual ending. Keep the exact clue IDs and release schedule for the host and evidence stages.
+6. Give the role at least one decision that could affect the evidence flow, another player's objective, an alliance or the eventual ending. Leave exact clue IDs and release schedules to the later host and evidence stages.
+
+Distribute the released observation channels across characters without forcing any player to reveal their information. A player may hold an opening observation, be able to verify or challenge it, or possess the relevant stake that causes another player to approach them. Do not put the complete inference, the core-fact answer or the same observation channel in every booklet.
+
+## Theme participation
+
+Use the `THEME-MAP` to make structural themes playable rather than merely visible. Every theme marked `Structural? Yes` must have at least one named player who can notice, know, claim or care about its released "Player-visible trace." Do not copy the hidden explanation into the player booklet.
+
+| Theme ID | Player-visible trace from story canon | Player(s) with access | What that player knows, believes or suspects | Why the player cares | How it may be revealed, tested or concealed |
+|---|---|---|---|---|---|
+
+The table may assign one theme trace to several players with different perspectives, but each structural theme must have a concrete route into conversation, choice or evidence use. A role may not mention a theme only as decorative vocabulary.
 
 ## Character Booklet template
 
@@ -59,7 +70,7 @@ Generate one separately distributable private booklet for every player:
 **Public identity:** ...
 **Background:** ...
 **Relationships:** ...
-**What you know at the opening:** [fact] - [event, person or source]
+**What you know at the opening:** [fact] - [F/E ID, person or source]
 **Private information:** ...
 **Secret or information to conceal:** ...
 **What you believe, doubt or do not know:** ...
@@ -76,18 +87,18 @@ Address the recipient directly as "you." Include only that player's distributabl
 
 After the booklets, build one separate DM-only table. This table is not distributed to players.
 
-| Player | Relationships and stake | Known fact and source (event or person) | Unknown or inaccessible facts | Secret, false belief or deliberate lie and actual fact | Objective and observable success test | Named interaction and question | Consequential decision |
-|---|---|---|---|---|---|---|---|
+| Player | Relationships and stake | Relevant inference IDs (`I...`) | Known fact and source (`F/E`, person or route) | Unknown or inaccessible facts | Secret, false belief or deliberate lie and actual fact | Objective and observable success test | Named interaction and question | Consequential decision |
+|---|---|---|---|---|---|---|---|---|
 
-For each row, reconcile the known facts against the canonical event table. If a booklet states a fact, the row must identify its source. If a booklet contains a lie, a mistake or an omission, the row must state what really happened and why the player says or believes otherwise.
+For each row, reconcile the known facts against `CORE-FACTS` and `EVENT-LEDGER`. If a booklet states a fact, the row must identify its `F/E` source. If a booklet contains a lie, a mistake or an omission, the row must state what really happened and why the player says or believes otherwise. Reference an `I` ID only when the player's knowledge, stake, objective or choice can materially help test, support, misdirect or resolve that inference; do not give the player the final answer.
 
 ## Hand off
 
 Pass the private **Character Booklets** and the separate DM-only character key forward:
 
-- **Host design:** use the objectives, knowledge boundaries, named interactions and consequential decisions to plan rounds and record outcomes.
-- **Evidence design:** use the known facts and sources to identify useful testimony, corroboration, concealment and fallback routes. Do not assign clue IDs or release times here.
-- **Solution design:** use the actual-fact column to distinguish the fixed truth from lies, beliefs and omissions.
+- **Host design:** use the `I` links, objectives, knowledge boundaries, named interactions and consequential decisions to plan rounds and record outcomes.
+- **Evidence design:** use the `F/E/I` links, known facts and sources to identify useful testimony, corroboration, concealment and fallback routes. Do not assign clue IDs or release times here.
+- **Solution design:** use the actual-fact column plus `F/E/I` references to distinguish the fixed truth from lies, beliefs and omissions.
 
 Any change to a relationship, knowledge boundary, lie, objective or source must be applied to the affected booklet and the DM-only key, then propagated to the host, evidence and solution sections that use it.
 
@@ -96,8 +107,10 @@ Any change to a relationship, knowledge boundary, lie, objective or source must 
 Do not hand off until all checks pass:
 
 - The cast contains exactly the requested 4, 5 or 6 player roles, excluding the DM.
-- Player IDs, names, public identities, relationships and event references match story design.
+- Player IDs, names, public identities, relationships and `F/E/I/T` references match the released story canon.
 - Every role has unique useful information, a secret or conflict, an achievable objective and a named first interaction.
+- Every `I` that can be advanced by character knowledge or action has a plausible player-side route without disclosing the final answer.
+- Every structural theme has a concrete player access or interest route to its released player-visible trace.
 - Several roles have plausible reasons for suspicion, questioning or disagreement grounded in the design.
 - No opening booklet reveals the full explanation or information that did not exist at the opening.
 - Direct observations, reports, beliefs, lies and unknown facts are clearly separated.
