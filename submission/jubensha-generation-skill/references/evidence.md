@@ -6,7 +6,7 @@ Work backwards from each necessary inference to something a player can actually 
 
 ## Card register
 
-| Card (C1 onward) | Event or inference | Player-facing observation | Round and recipient | DM assessment: reliable, incomplete, misleading or deliberately false | Corroboration or correction |
+| Card (C1 onward) | Event or inference | Player-facing observation | Release round and recipient | Release trigger and fallback | DM assessment: reliable, incomplete, misleading or deliberately false | Corroboration or correction |
 |---|---|---|---|---|---|
 
 ## Evidence chain from conclusion to release
@@ -21,7 +21,7 @@ Rules for every row:
 - Use the exact `I` wording from `INFERENCE-TARGETS` and only `R` rounds released by the host.
 - Name a real holder: a player who receives the card, a named witness who can testify, or a record placed at the table. "The DM explains it" is not a route.
 - Carry at least two independent rows for every essential `I` that story design gave two channels. Two rows that rely on the same card or the same person are one channel, not two.
-- Keep the table closed in both directions: every essential `I` appears here, every card used here is released by the host guide, and every card in the index is explained by the solution.
+- Keep the table closed in both directions: every essential `I` appears here, every card used here is released by the host guide, and every card is accounted for in the solution by a conclusion row or by the misdirection section.
 - If a conclusion has only a DM-only source, stop and return it to story design or to the host's information window. Do not complete the solution around the gap.
 
 ## Misdirection and correction
@@ -37,7 +37,7 @@ Write the actual player-facing text for each card. A map can describe adjacency,
 - [ ] Every essential `I` has at least one row, and two independent rows where story design promised two channels.
 - [ ] Every row names a holder and a release round that the host plan actually contains.
 - [ ] No card or testimony required by the solution is missing from a host release or fallback.
-- [ ] Every misleading or false card has a correction obtainable before the final decision.
-- [ ] Card text gives the observation without naming the hidden cause, the culprit or the reliability judgment.
+- [ ] Every card marked incomplete, misleading or deliberately false has a correction obtainable before the final decision.
+- [ ] Card text gives the observation and does not assert the hidden cause or the culprit's action for the current incident. A record, testimony or correction card may name people or state a past fact once it is released in its scheduled round.
 
 **Hand off** the distributable cards, the DM index and the completed evidence chain as **Clues and Evidence**. Send release details to the host, and send the chain and every correction row to solution design and final review.

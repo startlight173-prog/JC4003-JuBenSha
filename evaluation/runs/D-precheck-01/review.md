@@ -102,3 +102,17 @@
 - 同输入复测：复用本目录 `input.md`，新建 `evaluation/runs/D-precheck-02/`，对照 R1–R4 逐条验证解决/部分解决/仍存在，并保留本次目录。
 - 回归：另跑一组 4 人同主题输入（沿用场景与基调），确认精简角色后证据链仍闭合、无新缺陷——这同时为正式 B 用例（人数边界）探路。
 - 正式 Q6 证据仍需按 README 在全新上下文、记录实际模型信息后重跑；本预检不能替代。
+
+## D 的修订记录（2026-12-23）
+
+按缺陷登记处理 R1–R4 与 O1，只改 D 负责的三个文件；`host-guide.md` 未改，R3 新增的字段正是第二遍主持已要求的 "trigger and fallback" 的出处。
+
+| 编号 | 改动位置 | 改动内容 | 状态 |
+|---|---|---|---|
+| R1 | `consistency-check.md` "Misdirection against correction" 行；`solution.md` Misdirection 节；`evidence.md` 交接检查单 | 统一为 evidence.md 的四类词表（reliable / incomplete / misleading / deliberately false），终检、解答与自检都覆盖 incomplete 与 misleading | 已修，待复测 |
+| R2 | `evidence.md` 证据链规则；`solution.md` 结论表规则；`consistency-check.md` "Clue key" 行 | 闭合标准统一为 every card，删除 "major" 及其未定义判定 | 已修，待复测 |
+| R3 | `evidence.md` Card register 表头 | 新增 `Release trigger and fallback` 列，主持第二遍可直接照抄触发与补发条件 | 已修，待复测 |
+| R4 | `evidence.md` 交接检查单；`consistency-check.md` 盲推失败条件；`solution.md` 盲推自检 | 区分三种情形：开局或朗读文本剧透＝失败；卡面断言本案结论＝失败；按轮次发放的记录、证词、纠正卡可合法记名或陈述过去事实 | 已修，待复测 |
+| O1 | `solution.md` 结论表规则；`consistency-check.md` "Fixed facts against timeline" 行 | 采纳建议②：加入"不在场窗口必须覆盖发案窗口，不覆盖的只能作旁证"的判据；本次输出 O1 原句未改，仍按 B3 扣 1 分记录 | 规则已加固，输出层未改 |
+
+复测要求：用本目录 `input.md` 跑 `D-precheck-02`，逐条判定 R1–R4 与 O1 的规则是否生效；另跑一组 4 人同主题回归。复测通过前，上表状态不应改为 closed。
