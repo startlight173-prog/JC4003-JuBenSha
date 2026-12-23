@@ -6,7 +6,7 @@
 |---|---|
 | 运行编号、日期、执行人、复核人 | D-precheck-01；2026-12-23；执行人 E（赖明悦，借助 IDE 内 AI 助手执行）；复核人：待 D 自查后由 E 复核 |
 | Skill 版本及可取回的快照位置 | 未冻结版本；本目录 `skill-snapshot/` 保存了运行时全部 9 个文件的完整副本（SKILL.md + assets 1 + references 7） |
-| 实际模型名与已知规格 | **未确认**。生成与审查由 IDE 内 AI 助手在同一会话完成，具体模型名与参数规格无法确认，按 README 要求留空说明。正式 Q6 运行需补记 |
+| 实际模型名与已知规格 | IDE 内 AI 助手，运行环境自报模型标识 **DeepSeek-V4.1-Flash**；参数规模、上下文长度与推理配置未公开，无法确认是否落在课程所指的 70B 以下通用指令模型区间。生成与审查在同一会话、同一模型完成 |
 | 完整输入文件、原始输出文件 | `input.md`（4 字段合法输入，主题第 11 组原文）；`output.md`（五部分完整游戏，含 DM-only 中间表） |
 | 与哪一轮对照；改变哪个字段或哪份规则 | 首次运行，无对照。目的：检验 D 当前版本的证据/解答/终检规则能否支撑公平可解的游戏 |
 | 可事先验证的预期 | 5 角色不含 DM；五部分齐全；每个 I 两条独立渠道且 R5 前可得；误导有 R5 前纠正；C 编号在索引、主持稿、解答三处一致 |
@@ -99,8 +99,8 @@
 
 ## 复测安排（D 修完后）
 
-- 同输入复测：复用本目录 `input.md`，新建 `evaluation/runs/D-precheck-02/`，对照 R1–R4 逐条验证解决/部分解决/仍存在，并保留本次目录。
-- 回归：另跑一组 4 人同主题输入（沿用场景与基调），确认精简角色后证据链仍闭合、无新缺陷——这同时为正式 B 用例（人数边界）探路。
+- 同输入复测：复用本目录 `input.md`，对照 R1–R4 逐条验证解决/部分解决/仍存在。（后由最终局承担这一臂，见文末“复测记录”，未另建 `D-precheck-02` 目录。）
+- 回归：另跑一组 4 人同主题输入（沿用场景与基调），确认精简角色后证据链仍闭合、无新缺陷——这同时为正式 B 用例（人数边界）探路。（后由 B-02 承担这一臂。）
 - 正式 Q6 证据仍需按 README 在全新上下文、记录实际模型信息后重跑；本预检不能替代。
 
 ## D 的修订记录（2026-12-23）
@@ -109,10 +109,15 @@
 
 | 编号 | 改动位置 | 改动内容 | 状态 |
 |---|---|---|---|
-| R1 | `consistency-check.md` "Misdirection against correction" 行；`solution.md` Misdirection 节；`evidence.md` 交接检查单 | 统一为 evidence.md 的四类词表（reliable / incomplete / misleading / deliberately false），终检、解答与自检都覆盖 incomplete 与 misleading | 已修，待复测 |
-| R2 | `evidence.md` 证据链规则；`solution.md` 结论表规则；`consistency-check.md` "Clue key" 行 | 闭合标准统一为 every card，删除 "major" 及其未定义判定 | 已修，待复测 |
-| R3 | `evidence.md` Card register 表头 | 新增 `Release trigger and fallback` 列，主持第二遍可直接照抄触发与补发条件 | 已修，待复测 |
-| R4 | `evidence.md` 交接检查单；`consistency-check.md` 盲推失败条件；`solution.md` 盲推自检 | 区分三种情形：开局或朗读文本剧透＝失败；卡面断言本案结论＝失败；按轮次发放的记录、证词、纠正卡可合法记名或陈述过去事实 | 已修，待复测 |
-| O1 | `solution.md` 结论表规则；`consistency-check.md` "Fixed facts against timeline" 行 | 采纳建议②：加入"不在场窗口必须覆盖发案窗口，不覆盖的只能作旁证"的判据；本次输出 O1 原句未改，仍按 B3 扣 1 分记录 | 规则已加固，输出层未改 |
+| R1 | `consistency-check.md` "Misdirection against correction" 行；`solution.md` Misdirection 节；`evidence.md` 交接检查单 | 统一为 evidence.md 的四类词表（reliable / incomplete / misleading / deliberately false），终检、解答与自检都覆盖 incomplete 与 misleading | 已验证，关闭 |
+| R2 | `evidence.md` 证据链规则；`solution.md` 结论表规则；`consistency-check.md` "Clue key" 行 | 闭合标准统一为 every card，删除 "major" 及其未定义判定 | 已验证，关闭 |
+| R3 | `evidence.md` Card register 表头 | 新增 `Release trigger and fallback` 列，主持第二遍可直接照抄触发与补发条件 | 已验证，关闭 |
+| R4 | `evidence.md` 交接检查单；`consistency-check.md` 盲推失败条件；`solution.md` 盲推自检 | 区分三种情形：开局或朗读文本剧透＝失败；卡面断言本案结论＝失败；按轮次发放的记录、证词、纠正卡可合法记名或陈述过去事实 | 已验证，关闭 |
+| O1 | `solution.md` 结论表规则；`consistency-check.md` "Fixed facts against timeline" 行 | 采纳建议②：加入"不在场窗口必须覆盖发案窗口，不覆盖的只能作旁证"的判据；本次输出 O1 原句未改，仍按 B3 扣 1 分记录 | 已验证，关闭 |
 
-复测要求：用本目录 `input.md` 跑 `D-precheck-02`，逐条判定 R1–R4 与 O1 的规则是否生效；另跑一组 4 人同主题回归。复测通过前，上表状态不应改为 closed。
+复测记录（2026-12-23）：两条复测臂都由后续运行提供，未另建 `D-precheck-02` 目录，替代关系在此写明。
+
+- **同输入臂**＝最终局《The Weight of a Name》。《[最终局交接](../final-game/README.md)》记明其输入与 A-02 相同（5 人基线），由冻结版 `skill-freeze-f213bea` 生成；`manifest.sha256` 13 项哈希核对一致；D 的盲推 5/5 与十一项终检见[最终局评审](../final-game/review.md)。
+- **4 人同主题臂**＝B-02：4 人、同主题（走廊尽头教室 / 蜡烛 / Double），且实际产出 `Release trigger and fallback` 列（`output.md` 第 308 行）与四类可靠性取值（第 310、315、320 行出现 Misleading、Incomplete、Deliberately false），可判定该局生成于 R1、R3 修好之后。
+- 逐条：R1 两局都只按四类词表标注，误导卡均带纠正行；R2 两局都无未定义的 "major"，全部卡片落在结论链或误导节；R3 两局的 DM 索引都自带触发与补发列；R4 最终局保留 `C9`、`C10`、`C12`、`C13` 的记名记录而盲推仍 5/5；O1 两局用于排除的窗口都覆盖发案时段，没有把不覆盖的旁证写成排除。
+- 因此上表状态改为 closed；关闭的是“规则是否被后续生成执行”，本预检对 A-01 输出本身的 B3 扣分不作追溯修改。

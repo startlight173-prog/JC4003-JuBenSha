@@ -1,13 +1,13 @@
 # JC4003 剧本杀生成 Skill
 
-**最终局《The Weight of a Name》已生成，待独立盲测。** A 已完成第 0 步冻结和第 1 步生成。请先看[本轮交接说明](evaluation/runs/final-game/README.md)。
+**最终局《The Weight of a Name》已生成并通过独立盲测（5/5，PASS）。** A 已完成第 0 步冻结和第 1 步生成，D 已完成第 3 步盲推与十一项终检，评审见[最终局评审](evaluation/runs/final-game/review.md)。合稿核对记录在该文件末节「第 5 步合稿核对」，签字栏留空待本人确认。请先看[本轮交接说明](evaluation/runs/final-game/README.md)。
 
 | 现在谁接手 | 下一步 |
 |---|---|
-| D | **先只读[盲测包](evaluation/runs/final-game/blind-packet.md)**。保存推理和卡号后再看完整游戏，对照解答并更新 Q5。 |
-| E | 补 A-02、B-02 评审，汇总六局结果并更新 Q6。 |
-| B、C | B 复核主题并更新 Q3。C 复核主持流程、发卡与结局并更新 Q2。 |
-| D、A | 等以上复核结束后，一起检查提交材料和报告。 |
+| D | 已完成：盲推与终检记录在[盲测推导](evaluation/runs/final-game/blind-derivation.md)与[评审](evaluation/runs/final-game/review.md)，Q5 已回填最终局结论。 |
+| E | 已完成：A-02、B-02 评审与 Q6 六局汇总已写定。 |
+| B、C | 第 4 步的成品核对句已并入 Q3、Q2（`THEME-MAP` 三主题结构性与主持流程、发卡、结局判定），待 B、C 本人确认。 |
+| D、A | 第 5 步：检查提交材料、已按 2,500–4,000 words 精简报告，待 A 签字。 |
 
 复核期间请勿改动冻结的九份 Skill 文件或手改游戏剧情。发现阻断问题请把证据位置交给 A。
 
